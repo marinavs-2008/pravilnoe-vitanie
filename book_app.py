@@ -9,7 +9,8 @@ st.set_page_config(
 )
 
 # ---------- СТИЛИ ----------
-st.markdown("""
+# Внимание: CSS записан без лишних отступов слева, чтобы избежать ошибки Python
+css = """
 <style>
     /* Основной фон */
     .stApp {
@@ -166,38 +167,8 @@ st.markdown("""
         background: transparent !important;
     }
 </style>
-""", unsafe_allow_html=True)
-    .block-container table tr:nth-child(even) {
-        background-color: #f9fbf9;
-    }
-
-    /* Кнопки навигации */
-    .stButton>button {
-        width: 100%;
-        background-color: #286047 !important;
-        color: #ffffff !important;
-        border-radius: 8px;
-        border: none;
-        padding: 10px;
-    }
-    .stButton>button:hover {
-        background-color: #1e4a36 !important;
-        color: #ffffff !important;
-        border-color: #1e4a36 !important;
-    }
-    .stButton>button div, 
-    .stButton>button p {
-        color: #ffffff !important;
-    }
-
-    /* Стили для спойлера (Expander) */
-    div[data-testid="stExpander"] {
-        background-color: #f3f7f3 !important;
-        border: 1px solid #dce6dd !important;
-        border-radius: 8px !important;
-    }
-</style>
-""", unsafe_allow_html=True)
+"""
+st.markdown(css, unsafe_allow_html=True)
 
 # ---------- ДАННЫЕ КНИГИ ----------
 PAGES = [
@@ -462,42 +433,15 @@ PAGES = [
         "title": "Тест: ваше пищевое поведение",
         "intro": "Ответьте на 9 вопросов, чтобы понять, какие факторы чаще всего влияют на ваши пищевые решения. Это не диагноз, а инструмент для самонаблюдения.",
         "questions": [
-            {
-                "q": "Когда вы расстроены или испытываете стресс, вы часто тянетесь к еде?",
-                "type": "emotional"
-            },
-            {
-                "q": "Бывает ли, что вы едите не потому, что голодны, а чтобы успокоиться или поднять настроение?",
-                "type": "emotional"
-            },
-            {
-                "q": "После переедания или употребления «запрещенного» продукта вы чувствуете сильное чувство вины?",
-                "type": "restrained"
-            },
-            {
-                "q": "Вы часто делите продукты на «хорошие» и «плохие» и стараетесь строго избегать вторых?",
-                "type": "restrained"
-            },
-            {
-                "q": "Вы пропускаете приемы пищи или сильно ограничиваете себя, чтобы «компенсировать» съеденное?",
-                "type": "restrained"
-            },
-            {
-                "q": "Вам трудно остановиться есть, если перед вами стоит тарелка с любимым блюдом, даже если вы уже сыты?",
-                "type": "external"
-            },
-            {
-                "q": "Часто ли вы покупаете или едите что-то просто потому, что увидели рекламу или еду на витрине?",
-                "type": "external"
-            },
-            {
-                "q": "Вы склонны есть быстрее, чем следовало бы, или перекусывать на ходу, не замечая вкуса?",
-                "type": "external"
-            },
-            {
-                "q": "Вы часто едите по привычке (например, перед телевизором или за компьютером), не испытывая реального голода?",
-                "type": "emotional"
-            }
+            {"q": "Когда вы расстроены или испытываете стресс, вы часто тянетесь к еде?", "type": "emotional"},
+            {"q": "Бывает ли, что вы едите не потому, что голодны, а чтобы успокоиться или поднять настроение?", "type": "emotional"},
+            {"q": "После переедания или употребления «запрещенного» продукта вы чувствуете сильное чувство вины?", "type": "restrained"},
+            {"q": "Вы часто делите продукты на «хорошие» и «плохие» и стараетесь строго избегать вторых?", "type": "restrained"},
+            {"q": "Вы пропускаете приемы пищи или сильно ограничиваете себя, чтобы «компенсировать» съеденное?", "type": "restrained"},
+            {"q": "Вам трудно остановиться есть, если перед вами стоит тарелка с любимым блюдом, даже если вы уже сыты?", "type": "external"},
+            {"q": "Часто ли вы покупаете или едите что-то просто потому, что увидели рекламу или еду на витрине?", "type": "external"},
+            {"q": "Вы склонны есть быстрее, чем следовало бы, или перекусывать на ходу, не замечая вкуса?", "type": "external"},
+            {"q": "Вы часто едите по привычке (например, перед телевизором или за компьютером), не испытывая реального голода?", "type": "emotional"}
         ],
         "results": {
             "emotional": {
@@ -550,7 +494,6 @@ elif current_page["type"] == "behavior_quiz":
     st.markdown(f'<p>{current_page["intro"]}</p>', unsafe_allow_html=True)
 
     with st.form("behavior_quiz_form"):
-        # Варианты ответов (по шкале от 0 до 3)
         options = ["Никогда / почти никогда", "Иногда", "Часто", "Почти всегда"]
         answers = []
         
@@ -573,7 +516,6 @@ elif current_page["type"] == "behavior_quiz":
         if unanswered:
             st.warning(f"Ответьте на все вопросы. Пропущены: {', '.join(map(str, unanswered))}.")
         else:
-            # Подсчет баллов по шкалам
             scores = {"emotional": 0, "restrained": 0, "external": 0}
             answer_weights = {"Никогда / почти никогда": 0, "Иногда": 1, "Часто": 2, "Почти всегда": 3}
             
@@ -581,7 +523,6 @@ elif current_page["type"] == "behavior_quiz":
                 weight = answer_weights[answers[i]]
                 scores[item["type"]] += weight
 
-            # Определение доминирующего типа
             max_score = max(scores.values())
             dominant_types = [k for k, v in scores.items() if v == max_score]
 
@@ -627,7 +568,6 @@ elif current_page["type"] == "bmi":
         st.markdown("### Результат")
         st.metric("Ваш ИМТ", bmi_rounded)
 
-        # Категории ВОЗ для взрослых
         if bmi < 18.5:
             category = "Недостаточная масса тела"
             color = "#e0a800"
@@ -660,7 +600,6 @@ elif current_page["type"] == "bmi":
         )
         st.markdown(f"<p>{advice}</p>", unsafe_allow_html=True)
 
-        # Ориентировочный здоровый диапазон веса (для ИМТ 18.5–24.9)
         min_normal = 18.5 * (height_m ** 2)
         max_normal = 24.9 * (height_m ** 2)
         st.markdown("### Ориентировочный здоровый диапазон веса")
