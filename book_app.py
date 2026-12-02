@@ -16,15 +16,15 @@ st.markdown("""
         background-color: #eef2ed;
     }
     
-    /* Лист книги - ИСПРАВЛЕНО: убрана жесткая высота, добавлен auto */
+    /* Лист книги */
     .block-container {
         background-color: #ffffff;
-        padding: 2.5rem 2rem 4rem 2rem !important; /* Добавлен padding-bottom для запаса */
+        padding: 2.5rem 2rem 4rem 2rem !important; 
         border-radius: 8px;
         box-shadow: 0 5px 24px rgba(32, 48, 32, 0.1);
         max-width: 950px;
         min-height: 85vh; 
-        height: auto; /* Автоматическая высота по контенту */
+        height: auto; 
         margin-top: 2rem;
         margin-bottom: 2rem;
         overflow-wrap: break-word;
@@ -123,6 +123,50 @@ st.markdown("""
         color: #286047 !important;
         font-weight: bold;
     }
+    .block-container table tr:nth-child(even) {
+        background-color: #f9fbf9;
+    }
+
+    /* --- ИСПРАВЛЕНИЕ КНОПОК (включая кнопки в формах) --- */
+    .stButton > button, 
+    div[data-testid="stForm"] .stButton > button,
+    div[data-testid="stForm"] button {
+        width: 100%;
+        background-color: #286047 !important;
+        color: #ffffff !important;
+        border-radius: 8px;
+        border: none;
+        padding: 10px;
+    }
+    .stButton > button:hover, 
+    div[data-testid="stForm"] .stButton > button:hover,
+    div[data-testid="stForm"] button:hover {
+        background-color: #1e4a36 !important;
+        color: #ffffff !important;
+        border-color: #1e4a36 !important;
+    }
+    .stButton > button div, 
+    .stButton > button p,
+    div[data-testid="stForm"] button div,
+    div[data-testid="stForm"] button p {
+        color: #ffffff !important;
+    }
+
+    /* Стили для спойлера (Expander) */
+    div[data-testid="stExpander"] {
+        background-color: #f3f7f3 !important;
+        border: 1px solid #dce6dd !important;
+        border-radius: 8px !important;
+    }
+
+    /* Убираем лишние рамки и фон у формы, чтобы не ломала белый лист */
+    div[data-testid="stForm"] {
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+    }
+</style>
+""", unsafe_allow_html=True)
     .block-container table tr:nth-child(even) {
         background-color: #f9fbf9;
     }
