@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 
 # ---------- НАСТРОЙКА СТРАНИЦЫ ----------
 st.set_page_config(
@@ -16,13 +15,14 @@ st.markdown("""
     .stApp {
         background-color: #eef2ed;
     }
-    /* Лист книги */
+    
+    /* Лист книги - УВЕЛИЧЕНО ПРОСТРАНСТВО */
     .block-container {
         background-color: #ffffff;
-        padding: 3rem 2rem !important;
+        padding: 2rem 2rem !important; /* Уменьшены отступы, чтобы текста влезало больше */
         border-radius: 8px;
         box-shadow: 0 5px 24px rgba(32, 48, 32, 0.1);
-        max-width: 850px;
+        max-width: 950px; /* Увеличена ширина листа */
         min-height: 85vh;
         margin-top: 2rem;
         margin-bottom: 2rem;
@@ -95,7 +95,7 @@ st.markdown("""
         font-size: 18px;
     }
     
-    /* Таблицы - ИСПРАВЛЕНО */
+    /* Таблицы */
     .table-wrapper {
         overflow-x: auto;
         margin: 16px 0;
@@ -115,7 +115,7 @@ st.markdown("""
         vertical-align: top;
         word-break: break-word;
         line-height: 1.4;
-        color: #26352d !important; /* Принудительный темный цвет текста */
+        color: #26352d !important;
     }
     .block-container table th {
         background: #edf5ef;
@@ -126,55 +126,25 @@ st.markdown("""
         background-color: #f9fbf9;
     }
 
-    /* Кнопка навигации */
+    /* Кнопки навигации - ИСПРАВЛЕН ЦВЕТ ТЕКСТА */
     .stButton>button {
         width: 100%;
-        background-color: #286047;
-        color: white;
+        background-color: #286047 !important;
+        color: #ffffff !important; /* Принудительно белый текст */
         border-radius: 8px;
         border: none;
         padding: 10px;
     }
+    /* Наведение на кнопку */
     .stButton>button:hover {
-        background-color: #1e4a36;
-        color: white;
+        background-color: #1e4a36 !important;
+        color: #ffffff !important;
+        border-color: #1e4a36 !important;
     }
-
-    /* Кастомная кнопка PDF */
-    .pdf-btn {
-        display: block;
-        width: 100%;
-        background-color: #587264;
-        color: white;
-        text-align: center;
-        padding: 10px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-family: Arial, sans-serif;
-        font-weight: bold;
-        cursor: pointer;
-        border: none;
-        font-size: 16px;
-        transition: background-color 0.3s;
-    }
-    .pdf-btn:hover {
-        background-color: #425748;
-        color: white;
-    }
-    
-    /* Скрыть элементы при печати */
-    @media print {
-        .no-print, .stButton, .pdf-btn, .stApp header {
-            display: none !important;
-        }
-        .block-container {
-            box-shadow: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-        .stApp {
-            background-color: white !important;
-        }
+    /* Текст внутри кнопки (Streamlit оборачивает текст в div/p) */
+    .stButton>button div, 
+    .stButton>button p {
+        color: #ffffff !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -470,20 +440,3 @@ with col2:
 with col3:
     if st.button("Вперед ➡", disabled=(st.session_state.page_idx == len(PAGES) - 1)):
         go_to_page(st.session_state.page_idx + 1)
-
-# ---------- КНОПКА СКАЧАТЬ PDF ----------
-st.markdown("<br>", unsafe_allow_html=True)
-col_pdf_1, col_pdf_2, col_pdf_3 = st.columns([1, 2, 1])
-with col_pdf_2:
-    # Используем HTML кнопку с прямым вызовом window.print()
-    st.markdown(
-        """
-        <button class="pdf-btn no-print" onclick="window.print()">
-            📄 Скачать в PDF
-        </button>
-        <div style="text-align: center; font-size: 10px; color: #888; margin-top: 5px;" class="no-print">
-            В открывшемся окне выберите 'Сохранить как PDF'
-        </div>
-        """, 
-        unsafe_allow_html=True
-    )
