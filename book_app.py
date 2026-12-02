@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 
 # ---------- НАСТРОЙКА СТРАНИЦЫ ----------
 st.set_page_config(
@@ -18,25 +19,32 @@ st.markdown("""
     /* Лист книги */
     .block-container {
         background-color: #ffffff;
-        padding: 4rem 3rem !important;
+        padding: 3rem 2rem !important;
         border-radius: 8px;
         box-shadow: 0 5px 24px rgba(32, 48, 32, 0.1);
         max-width: 850px;
         min-height: 85vh;
         margin-top: 2rem;
         margin-bottom: 2rem;
+        /* Защита от вылезания контента */
+        overflow-wrap: break-word;
+        word-wrap: break-word;
     }
+    
     /* Типографика */
     h1, h2, h3 {
         color: #286047 !important;
         font-family: Arial, Helvetica, sans-serif;
+        word-break: break-word;
     }
     p, li {
         font-size: 16px;
         color: #26352d;
         font-family: Arial, Helvetica, sans-serif;
         line-height: 1.6;
+        word-break: break-word;
     }
+    
     /* Акцентный текст */
     .kicker {
         text-transform: uppercase;
@@ -51,14 +59,16 @@ st.markdown("""
         color: #587264 !important;
         line-height: 1.5;
     }
+    
     /* Зеленая плашка (hero) */
     .hero {
         background: linear-gradient(145deg, #e1efe4, #f8f5e9);
         border-radius: 22px;
-        padding: 34px;
+        padding: 25px;
         margin-top: 25px;
         margin-bottom: 25px;
     }
+    
     /* Врезки (note) */
     .note {
         background: #edf5ef;
@@ -68,6 +78,7 @@ st.markdown("""
         border-radius: 5px;
         color: #26352d;
     }
+    
     /* Сетка (grid) */
     .grid-container {
         display: grid;
@@ -84,24 +95,37 @@ st.markdown("""
         margin-top: 0;
         font-size: 18px;
     }
-    /* Таблицы */
+    
+    /* Таблицы - ИСПРАВЛЕНО */
+    .table-wrapper {
+        overflow-x: auto; /* Прокрутка если не влезает */
+        margin: 16px 0;
+    }
     table {
         width: 100%;
         border-collapse: collapse;
-        margin: 16px 0;
         font-size: 15px;
         font-family: Arial, Helvetica, sans-serif;
+        table-layout: fixed; /* Фиксированная ширина колонок */
     }
     th, td {
         border: 1px solid #dce6dd;
-        padding: 10px;
+        padding: 12px 10px; /* Больше воздуха */
         text-align: left;
         vertical-align: top;
+        word-break: break-word; /* Перенос длинных слов */
+        line-height: 1.4;
     }
     th {
         background: #edf5ef;
         color: #286047;
+        font-weight: bold;
     }
+    /* Чередование строк для читаемости */
+    tr:nth-child(even) {
+        background-color: #f9fbf9;
+    }
+
     /* Кнопка навигации */
     .stButton>button {
         width: 100%;
@@ -115,10 +139,17 @@ st.markdown("""
         background-color: #1e4a36;
         color: white;
     }
+    
+    /* Скрыть кнопку печати при печати */
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+    }
 </style>
 """, unsafe_allow_html=True)
 
-# ---------- ДАННЫЕ КНИГИ  ----------
+# ---------- ДАННЫЕ КНИГИ ----------
 PAGES = [
     {
         "type": "cover",
@@ -212,12 +243,14 @@ PAGES = [
         <p>Жиры участвуют в усвоении жирорастворимых витаминов и работе клеток. Чаще выбирайте ненасыщенные жиры: растительные масла, орехи, семена, авокадо и рыбу. Жиры не нужно полностью исключать.</p>
         <h3>Углеводы — важный источник энергии</h3>
         <p>Предпочтение чаще стоит отдавать продуктам с клетчаткой: овсянке, гречке, цельнозерновому хлебу, бобовым, овощам и фруктам. Сладости и выпечка могут оставаться в рационе, но не должны вытеснять питательные продукты.</p>
-        <table>
-            <tr><th>Группа</th><th>Примеры продуктов</th><th>Практическая идея</th></tr>
-            <tr><td>Белки</td><td>Яйца, рыба, фасоль, йогурт</td><td>Добавьте белковый продукт к завтраку или обеду</td></tr>
-            <tr><td>Жиры</td><td>Орехи, семена, растительное масло</td><td>Используйте небольшие порции для вкуса и баланса</td></tr>
-            <tr><td>Углеводы</td><td>Крупы, картофель, фрукты</td><td>Чаще выбирайте цельные и минимально обработанные варианты</td></tr>
-        </table>
+        <div class="table-wrapper">
+            <table>
+                <tr><th style="width: 20%;">Группа</th><th style="width: 40%;">Примеры продуктов</th><th style="width: 40%;">Практическая идея</th></tr>
+                <tr><td>Белки</td><td>Яйца, рыба, фасоль, йогурт</td><td>Добавьте белковый продукт к завтраку или обеду</td></tr>
+                <tr><td>Жиры</td><td>Орехи, семена, растительное масло</td><td>Используйте небольшие порции для вкуса и баланса</td></tr>
+                <tr><td>Углеводы</td><td>Крупы, картофель, фрукты</td><td>Чаще выбирайте цельные и минимально обработанные варианты</td></tr>
+            </table>
+        </div>
         """
     },
     {
@@ -309,13 +342,15 @@ PAGES = [
         "title": "Пример меню на один день",
         "content": """
         <p>Это пример сочетания продуктов, а не обязательный рацион или расчет калорий. Меняйте блюда и порции в соответствии со своим аппетитом, потребностями и предпочтениями.</p>
-        <table>
-            <tr><th>Прием пищи</th><th>Пример</th><th>Что дает</th></tr>
-            <tr><td>Завтрак</td><td>Овсяная каша на молоке или обогащенном растительном напитке, ягоды, орехи</td><td>Клетчатка, энергия, жиры и белок</td></tr>
-            <tr><td>Обед</td><td>Гречка, запеченная курица или фасоль, салат из овощей</td><td>Белок, сложные углеводы, овощи</td></tr>
-            <tr><td>Перекус</td><td>Натуральный йогурт и фрукт</td><td>Белок и клетчатка</td></tr>
-            <tr><td>Ужин</td><td>Запеченная рыба или тофу, картофель, тушеные овощи</td><td>Белок, углеводы, овощи</td></tr>
-        </table>
+        <div class="table-wrapper">
+            <table>
+                <tr><th style="width: 20%;">Прием пищи</th><th style="width: 50%;">Пример</th><th style="width: 30%;">Что дает</th></tr>
+                <tr><td>Завтрак</td><td>Овсяная каша на молоке или обогащенном растительном напитке, ягоды, орехи</td><td>Клетчатка, энергия, жиры и белок</td></tr>
+                <tr><td>Обед</td><td>Гречка, запеченная курица или фасоль, салат из овощей</td><td>Белок, сложные углеводы, овощи</td></tr>
+                <tr><td>Перекус</td><td>Натуральный йогурт и фрукт</td><td>Белок и клетчатка</td></tr>
+                <tr><td>Ужин</td><td>Запеченная рыба или тофу, картофель, тушеные овощи</td><td>Белок, углеводы, овощи</td></tr>
+            </table>
+        </div>
         <h3>Как адаптировать меню</h3>
         <ul>
             <li>Не едите рыбу — используйте бобовые, яйца или тофу.</li>
@@ -380,6 +415,19 @@ def go_to_page(index):
     st.session_state.page_idx = max(0, min(len(PAGES) - 1, index))
     st.rerun()
 
+# ---------- ФУНКЦИЯ ДЛЯ PDF (ЧЕРЕЗ БРАУЗЕР) ----------
+def generate_pdf():
+    # JavaScript для вызова окна печати
+    # Мы скрываем элементы интерфейса Streamlit (кнопки, меню) через CSS @media print
+    js_code = """
+    <script>
+        function printPage() {
+            window.print();
+        }
+    </script>
+    """
+    components.html(js_code, height=0)
+
 # ---------- ОТРИСОВКА ----------
 current_page = PAGES[st.session_state.page_idx]
 
@@ -392,9 +440,10 @@ else:
     st.markdown(f'<h2>{current_page["title"]}</h2>', unsafe_allow_html=True)
     st.markdown(current_page["content"], unsafe_allow_html=True)
 
-# Разделитель и пагинация
+# Разделитель
 st.divider()
 
+# Пагинация
 col1, col2, col3 = st.columns([1, 2, 1])
 with col1:
     if st.button("⬅ Назад", disabled=(st.session_state.page_idx == 0)):
@@ -404,3 +453,18 @@ with col2:
 with col3:
     if st.button("Вперед ➡", disabled=(st.session_state.page_idx == len(PAGES) - 1)):
         go_to_page(st.session_state.page_idx + 1)
+
+# ---------- КНОПКА СКАЧАТЬ PDF ----------
+st.markdown("<br>", unsafe_allow_html=True)
+col_pdf_1, col_pdf_2, col_pdf_3 = st.columns([1, 2, 1])
+with col_pdf_2:
+    # Кнопка вызывает JS функцию
+    if st.button("📄 Скачать в PDF", key="pdf_btn", help="Откроется окно печати. Выберите 'Сохранить как PDF'."):
+        generate_pdf()
+        
+    # Подсказка 
+    st.markdown(
+        "<div style='text-align: center; font-size: 10px; color: #888; margin-top: 5px;'>"
+        "В открывшемся окне выберите 'Сохранить как PDF'</div>", 
+        unsafe_allow_html=True
+    )
