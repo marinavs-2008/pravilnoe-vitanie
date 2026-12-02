@@ -26,7 +26,6 @@ st.markdown("""
         min-height: 85vh;
         margin-top: 2rem;
         margin-bottom: 2rem;
-        /* Защита от вылезания контента */
         overflow-wrap: break-word;
         word-wrap: break-word;
     }
@@ -98,31 +97,32 @@ st.markdown("""
     
     /* Таблицы - ИСПРАВЛЕНО */
     .table-wrapper {
-        overflow-x: auto; /* Прокрутка если не влезает */
+        overflow-x: auto;
         margin: 16px 0;
     }
-    table {
+    .block-container table {
         width: 100%;
         border-collapse: collapse;
         font-size: 15px;
         font-family: Arial, Helvetica, sans-serif;
-        table-layout: fixed; /* Фиксированная ширина колонок */
+        table-layout: fixed;
     }
-    th, td {
+    .block-container table th, 
+    .block-container table td {
         border: 1px solid #dce6dd;
-        padding: 12px 10px; /* Больше воздуха */
+        padding: 12px 10px;
         text-align: left;
         vertical-align: top;
-        word-break: break-word; /* Перенос длинных слов */
+        word-break: break-word;
         line-height: 1.4;
+        color: #26352d !important; /* Принудительный темный цвет текста */
     }
-    th {
+    .block-container table th {
         background: #edf5ef;
-        color: #286047;
+        color: #286047 !important;
         font-weight: bold;
     }
-    /* Чередование строк для читаемости */
-    tr:nth-child(even) {
+    .block-container table tr:nth-child(even) {
         background-color: #f9fbf9;
     }
 
@@ -139,11 +139,41 @@ st.markdown("""
         background-color: #1e4a36;
         color: white;
     }
+
+    /* Кастомная кнопка PDF */
+    .pdf-btn {
+        display: block;
+        width: 100%;
+        background-color: #587264;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    }
+    .pdf-btn:hover {
+        background-color: #425748;
+        color: white;
+    }
     
-    /* Скрыть кнопку печати при печати */
+    /* Скрыть элементы при печати */
     @media print {
-        .no-print {
+        .no-print, .stButton, .pdf-btn, .stApp header {
             display: none !important;
+        }
+        .block-container {
+            box-shadow: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .stApp {
+            background-color: white !important;
         }
     }
 </style>
@@ -415,19 +445,6 @@ def go_to_page(index):
     st.session_state.page_idx = max(0, min(len(PAGES) - 1, index))
     st.rerun()
 
-# ---------- ФУНКЦИЯ ДЛЯ PDF (ЧЕРЕЗ БРАУЗЕР) ----------
-def generate_pdf():
-    # JavaScript для вызова окна печати
-    # Мы скрываем элементы интерфейса Streamlit (кнопки, меню) через CSS @media print
-    js_code = """
-    <script>
-        function printPage() {
-            window.print();
-        }
-    </script>
-    """
-    components.html(js_code, height=0)
-
 # ---------- ОТРИСОВКА ----------
 current_page = PAGES[st.session_state.page_idx]
 
@@ -458,13 +475,15 @@ with col3:
 st.markdown("<br>", unsafe_allow_html=True)
 col_pdf_1, col_pdf_2, col_pdf_3 = st.columns([1, 2, 1])
 with col_pdf_2:
-    # Кнопка вызывает JS функцию
-    if st.button("📄 Скачать в PDF", key="pdf_btn", help="Откроется окно печати. Выберите 'Сохранить как PDF'."):
-        generate_pdf()
-        
-    # Подсказка 
+    # Используем HTML кнопку с прямым вызовом window.print()
     st.markdown(
-        "<div style='text-align: center; font-size: 10px; color: #888; margin-top: 5px;'>"
-        "В открывшемся окне выберите 'Сохранить как PDF'</div>", 
+        """
+        <button class="pdf-btn no-print" onclick="window.print()">
+            📄 Скачать в PDF
+        </button>
+        <div style="text-align: center; font-size: 10px; color: #888; margin-top: 5px;" class="no-print">
+            В открывшемся окне выберите 'Сохранить как PDF'
+        </div>
+        """, 
         unsafe_allow_html=True
     )
