@@ -9,23 +9,21 @@ st.set_page_config(
 )
 
 # ---------- СТИЛИ ----------
-# Внимание: CSS записан без лишних отступов слева, чтобы избежать ошибки Python
-css = """
+st.markdown("""
 <style>
     /* Основной фон */
     .stApp {
         background-color: #eef2ed;
     }
     
-    /* Лист книги */
+    /* Лист книги - УВЕЛИЧЕНО ПРОСТРАНСТВО */
     .block-container {
         background-color: #ffffff;
-        padding: 2.5rem 2rem 4rem 2rem !important; 
+        padding: 2rem 2rem !important; /* Уменьшены отступы, чтобы текста влезало больше */
         border-radius: 8px;
         box-shadow: 0 5px 24px rgba(32, 48, 32, 0.1);
-        max-width: 950px;
-        min-height: 85vh; 
-        height: auto; 
+        max-width: 950px; /* Увеличена ширина листа */
+        min-height: 85vh;
         margin-top: 2rem;
         margin-bottom: 2rem;
         overflow-wrap: break-word;
@@ -128,47 +126,28 @@ css = """
         background-color: #f9fbf9;
     }
 
-    /* --- ИСПРАВЛЕНИЕ КНОПОК (включая кнопки в формах) --- */
-    .stButton > button, 
-    div[data-testid="stForm"] .stButton > button,
-    div[data-testid="stForm"] button {
+    /* Кнопки навигации - ИСПРАВЛЕН ЦВЕТ ТЕКСТА */
+    .stButton>button {
         width: 100%;
         background-color: #286047 !important;
-        color: #ffffff !important;
+        color: #ffffff !important; /* Принудительно белый текст */
         border-radius: 8px;
         border: none;
         padding: 10px;
     }
-    .stButton > button:hover, 
-    div[data-testid="stForm"] .stButton > button:hover,
-    div[data-testid="stForm"] button:hover {
+    /* Наведение на кнопку */
+    .stButton>button:hover {
         background-color: #1e4a36 !important;
         color: #ffffff !important;
         border-color: #1e4a36 !important;
     }
-    .stButton > button div, 
-    .stButton > button p,
-    div[data-testid="stForm"] button div,
-    div[data-testid="stForm"] button p {
+    /* Текст внутри кнопки (Streamlit оборачивает текст в div/p) */
+    .stButton>button div, 
+    .stButton>button p {
         color: #ffffff !important;
     }
-
-    /* Стили для спойлера (Expander) */
-    div[data-testid="stExpander"] {
-        background-color: #f3f7f3 !important;
-        border: 1px solid #dce6dd !important;
-        border-radius: 8px !important;
-    }
-
-    /* Убираем лишние рамки и фон у формы, чтобы не ломала белый лист */
-    div[data-testid="stForm"] {
-        border: none !important;
-        padding: 0 !important;
-        background: transparent !important;
-    }
 </style>
-"""
-st.markdown(css, unsafe_allow_html=True)
+""", unsafe_allow_html=True)
 
 # ---------- ДАННЫЕ КНИГИ ----------
 PAGES = [
@@ -183,7 +162,7 @@ PAGES = [
             <h3>Главная идея</h3>
             <p>Здоровое питание — не строгая диета и не список запретов. Это сбалансированный, разнообразный рацион, который подходит вашему образу жизни и которым можно наслаждаться каждый день.</p>
         </div>
-        <p style="font-size: 12px; color: #718176; margin-top: 100px;">Электронная книга • 14 страниц • Образовательный материал</p>
+        <p style="font-size: 12px; color: #718176; margin-top: 100px;">Электронная книга • 12 страниц • Образовательный материал</p>
         """
     },
     {
@@ -200,10 +179,9 @@ PAGES = [
             <li>Режим и осознанное питание</li>
             <li>Планирование покупок и меню</li>
             <li>Пример меню на день</li>
-            <li>Полезные перекусы и мифы</li>
+            <li>Полезные перекусы</li>
+            <li>Мифы о питании</li>
             <li>Как закрепить привычки</li>
-            <li>Тест: пищевое поведение</li>
-            <li>Калькулятор ИМТ</li>
         </ol>
         <h3>С чего начать</h3>
         <p>Читайте последовательно или откройте нужную тему. Не стремитесь изменить всё за один день: выберите одну-две идеи и попробуйте внедрить их на этой неделе.</p>
@@ -424,50 +402,7 @@ PAGES = [
         </div>
         <h3>Дополнительная информация</h3>
         <p>Для надежных рекомендаций ориентируйтесь на национальные рекомендации по питанию и материалы признанных организаций общественного здравоохранения, например Всемирной организации здравоохранения.</p>
-        <p style="font-size: 12px; color: #718176; margin-top: 20px;">Материал носит общий информационный характер и не заменяет консультацию медицинского специалиста.</p>
-        """
-    },
-    {
-        "type": "behavior_quiz",
-        "kicker": "Самопознание",
-        "title": "Тест: ваше пищевое поведение",
-        "intro": "Ответьте на 9 вопросов, чтобы понять, какие факторы чаще всего влияют на ваши пищевые решения. Это не диагноз, а инструмент для самонаблюдения.",
-        "questions": [
-            {"q": "Когда вы расстроены или испытываете стресс, вы часто тянетесь к еде?", "type": "emotional"},
-            {"q": "Бывает ли, что вы едите не потому, что голодны, а чтобы успокоиться или поднять настроение?", "type": "emotional"},
-            {"q": "После переедания или употребления «запрещенного» продукта вы чувствуете сильное чувство вины?", "type": "restrained"},
-            {"q": "Вы часто делите продукты на «хорошие» и «плохие» и стараетесь строго избегать вторых?", "type": "restrained"},
-            {"q": "Вы пропускаете приемы пищи или сильно ограничиваете себя, чтобы «компенсировать» съеденное?", "type": "restrained"},
-            {"q": "Вам трудно остановиться есть, если перед вами стоит тарелка с любимым блюдом, даже если вы уже сыты?", "type": "external"},
-            {"q": "Часто ли вы покупаете или едите что-то просто потому, что увидели рекламу или еду на витрине?", "type": "external"},
-            {"q": "Вы склонны есть быстрее, чем следовало бы, или перекусывать на ходу, не замечая вкуса?", "type": "external"},
-            {"q": "Вы часто едите по привычке (например, перед телевизором или за компьютером), не испытывая реального голода?", "type": "emotional"}
-        ],
-        "results": {
-            "emotional": {
-                "title": "Эмоциональное пищевое поведение",
-                "desc": "Вы склонны использовать еду как способ справиться с эмоциями (стрессом, скукой, тревогой). Еда часто становится не топливом, а инструментом регуляции настроения.",
-                "advice": "Попробуйте отслеживать моменты, когда вы едите «от скуки» или стресса. Задайте себе вопрос: «Я действительно голоден или мне нужно успокоиться?» Найдите альтернативные способы снятия стресса (прогулка, дыхательные упражнения, общение)."
-            },
-            "restrained": {
-                "title": "Ограничительное пищевое поведение",
-                "desc": "Вы склонны к жестким ограничениям, подсчету калорий и делению еды на «плохую» и «хорошую». Это часто приводит к срывам и чувству вины.",
-                "advice": "Жесткие диеты не работают в долгосрочной перспективе. Постарайтесь отказаться от запретов и добавить в рацион любимые продукты без чувства вины. Помните, что один съеденный десерт не перечеркивает ваши усилия."
-            },
-            "external": {
-                "title": "Внешнее пищевое поведение",
-                "desc": "Ваше питание сильно зависит от внешних стимулов: вида и запаха еды, рекламы, размера порции, а не от реального чувства голода.",
-                "advice": "Старайтесь есть медленнее и без отвлечений (телевизор, телефон). Убирайте со стола лишнюю еду, чтобы не соблазняться. Прислушивайтесь к сигналам насыщения и давайте организму время понять, что он наелся."
-            }
-        }
-    },
-    {
-        "type": "bmi",
-        "kicker": "Практический инструмент",
-        "title": "Калькулятор ИМТ",
-        "intro": """
-        <p>Индекс массы тела (ИМТ) — ориентировочный показатель соотношения роста и веса. Он не учитывает состав тела, возраст, пол и состояние здоровья, поэтому служит только для общей оценки.</p>
-        <div class="note"><strong>Важно.</strong> ИМТ не является диагнозом. Для детей, беременных и кормящих женщин, спортсменов и пожилых людей он может быть неинформативен. Интерпретируйте результат вместе с врачом.</div>
+        <p style="font-size: 12px; color: #718176; margin-top: 20px;">Конец книги. Материал носит общий информационный характер и не заменяет консультацию медицинского специалиста.</p>
         """
     }
 ]
@@ -487,138 +422,6 @@ current_page = PAGES[st.session_state.page_idx]
 if current_page["type"] == "cover":
     st.markdown(f'<div style="font-size: 50px; margin-bottom: 20px;">🥑</div>', unsafe_allow_html=True)
     st.markdown(current_page["content"], unsafe_allow_html=True)
-
-elif current_page["type"] == "behavior_quiz":
-    st.markdown(f'<div class="kicker">{current_page["kicker"]}</div>', unsafe_allow_html=True)
-    st.markdown(f'<h2>{current_page["title"]}</h2>', unsafe_allow_html=True)
-    st.markdown(f'<p>{current_page["intro"]}</p>', unsafe_allow_html=True)
-
-    with st.form("behavior_quiz_form"):
-        options = ["Никогда / почти никогда", "Иногда", "Часто", "Почти всегда"]
-        answers = []
-        
-        for i, item in enumerate(current_page["questions"]):
-            st.markdown(f"**{i + 1}. {item['q']}**")
-            choice = st.radio(
-                label=f"Вопрос {i + 1}",
-                options=options,
-                index=None,
-                key=f"bq_{i}",
-                label_visibility="collapsed"
-            )
-            answers.append(choice)
-            st.markdown("---")
-
-        submitted = st.form_submit_button("Узнать результат")
-
-    if submitted:
-        unanswered = [i + 1 for i, a in enumerate(answers) if a is None]
-        if unanswered:
-            st.warning(f"Ответьте на все вопросы. Пропущены: {', '.join(map(str, unanswered))}.")
-        else:
-            scores = {"emotional": 0, "restrained": 0, "external": 0}
-            answer_weights = {"Никогда / почти никогда": 0, "Иногда": 1, "Часто": 2, "Почти всегда": 3}
-            
-            for i, item in enumerate(current_page["questions"]):
-                weight = answer_weights[answers[i]]
-                scores[item["type"]] += weight
-
-            max_score = max(scores.values())
-            dominant_types = [k for k, v in scores.items() if v == max_score]
-
-            st.markdown("### Результат")
-            
-            if max_score == 0:
-                st.success("У вас не выражены паттерны нарушенного пищевого поведения. Вы хорошо слышите сигналы своего тела. Продолжайте в том же духе!")
-            else:
-                st.info("Ваши результаты показывают, какие факторы могут влиять на ваше питание. Это не диагноз, а полезная информация для размышления.")
-                
-                for dt in dominant_types:
-                    res = current_page["results"][dt]
-                    st.markdown(f"""
-                    <div style="background: #edf5ef; border-left: 4px solid #286047; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-                        <h3 style="margin-top: 0;">{res['title']}</h3>
-                        <p>{res['desc']}</p>
-                        <p><strong>Что можно сделать:</strong> {res['advice']}</p>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-            with st.expander("Посмотреть подробную расшифровку баллов"):
-                st.write(f"**Эмоциональное питание:** {scores['emotional']} из 9")
-                st.write(f"**Ограничительное питание:** {scores['restrained']} из 9")
-                st.write(f"**Внешнее питание:** {scores['external']} из 9")
-                st.caption("Чем выше балл в категории, тем сильнее выражен этот паттерн. Если баллы во всех категориях низкие — у вас гармоничные отношения с едой.")
-
-elif current_page["type"] == "bmi":
-    st.markdown(f'<div class="kicker">{current_page["kicker"]}</div>', unsafe_allow_html=True)
-    st.markdown(f'<h2>{current_page["title"]}</h2>', unsafe_allow_html=True)
-    st.markdown(current_page["intro"], unsafe_allow_html=True)
-
-    col_w, col_h = st.columns(2)
-    with col_w:
-        weight = st.number_input("Вес, кг", min_value=20.0, max_value=300.0, value=70.0, step=0.5)
-    with col_h:
-        height_cm = st.number_input("Рост, см", min_value=100.0, max_value=250.0, value=170.0, step=1.0)
-
-    if st.button("Рассчитать ИМТ"):
-        height_m = height_cm / 100
-        bmi = weight / (height_m ** 2)
-        bmi_rounded = round(bmi, 1)
-
-        st.markdown("### Результат")
-        st.metric("Ваш ИМТ", bmi_rounded)
-
-        if bmi < 18.5:
-            category = "Недостаточная масса тела"
-            color = "#e0a800"
-            advice = "ИМТ ниже нормы. Стоит обсудить с врачом или диетологом причины и способы скорректировать питание."
-        elif bmi < 25:
-            category = "Норма"
-            color = "#2e7d4f"
-            advice = "ИМТ в пределах рекомендуемого диапазона для взрослых. Поддерживайте сбалансированное питание и активность."
-        elif bmi < 30:
-            category = "Избыточная масса тела"
-            color = "#e07b39"
-            advice = "ИМТ выше нормы. Небольшие устойчивые изменения в питании и активности могут быть полезны. При желании обсудите план со специалистом."
-        elif bmi < 35:
-            category = "Ожирение I степени"
-            color = "#c0392b"
-            advice = "ИМТ указывает на ожирение I степени. Рекомендуется консультация врача для оценки здоровья и подбора тактики."
-        elif bmi < 40:
-            category = "Ожирение II степени"
-            color = "#a93226"
-            advice = "ИМТ указывает на ожирение II степени. Важно обсудить состояние здоровья с врачом."
-        else:
-            category = "Ожирение III степени"
-            color = "#7b241c"
-            advice = "ИМТ указывает на ожирение III степени. Рекомендуется медицинское сопровождение."
-
-        st.markdown(
-            f"<div style='background:{color}; color:#fff; padding:14px 18px; border-radius:10px; "
-            f"font-weight:bold; margin:12px 0;'>Категория: {category}</div>",
-            unsafe_allow_html=True
-        )
-        st.markdown(f"<p>{advice}</p>", unsafe_allow_html=True)
-
-        min_normal = 18.5 * (height_m ** 2)
-        max_normal = 24.9 * (height_m ** 2)
-        st.markdown("### Ориентировочный здоровый диапазон веса")
-        st.markdown(
-            f"Для роста **{height_cm:.0f} см** диапазон ИМТ 18,5–24,9 примерно соответствует весу "
-            f"**{min_normal:.1f}–{max_normal:.1f} кг**."
-        )
-
-        with st.expander("Как интерпретировать ИМТ"):
-            st.markdown("""
-            - ИМТ — это только ориентир, а не диагноз.
-            - Он не различает мышечную и жировую массу, поэтому у спортсменов может быть завышен.
-            - У детей, беременных и кормящих женщин, пожилых людей интерпретация отличается.
-            - Оценивайте ИМТ вместе с окружностью талии, самочувствием и данными анализов.
-            - Для индивидуальных рекомендаций обратитесь к врачу или диетологу.
-            """)
-
-        st.caption("Материал носит общий информационный характер и не заменяет консультацию медицинского специалиста.")
-
 else:
     st.markdown(f'<div class="kicker">{current_page["kicker"]}</div>', unsafe_allow_html=True)
     st.markdown(f'<h2>{current_page["title"]}</h2>', unsafe_allow_html=True)
