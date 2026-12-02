@@ -8,7 +8,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# ---------- СТИЛИ (вдохновлены вашим HTML) ----------
+# ---------- СТИЛИ ----------
 st.markdown("""
 <style>
     /* Основной фон */
@@ -118,7 +118,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ---------- ДАННЫЕ КНИГИ (текст из HTML) ----------
+# ---------- ДАННЫЕ КНИГИ  ----------
 PAGES = [
     {
         "type": "cover",
